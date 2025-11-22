@@ -1,0 +1,120 @@
+/* Estilos simples, colores similares a los del enunciado */
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --primary: #2b6cb0; /* azul */
+  --secondary: #63b3ed; /* celeste */
+  --accent: #f6ad55; /* naranja */
+  --text: #1a202c;
+  --muted: #718096;
+}
+
+* { box-sizing: border-box; font-family: Inter, system-ui, Arial, sans-serif; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.container {
+  width: 100%;
+  max-width: 760px;
+}
+
+.title {
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: 12px;
+  font-size: 28px;
+}
+
+.lead, .desc { text-align: center; color: var(--muted); margin-bottom: 16px; }
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+  margin-bottom: 16px;
+}
+
+.menu { text-align: center; padding: 28px; }
+.buttons { display:flex; gap: 12px; justify-content:center; margin-top:12px; }
+
+.btn {
+  display:inline-block;
+  padding: 10px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+}
+
+.btn-primary { background: var(--primary); }
+.btn-secondary { background: var(--secondary); }
+.btn-link { background: transparent; color: var(--primary); font-weight: 600; text-decoration: underline; padding: 6px; }
+
+.form { display:block; gap:10px; }
+.form label { display:block; margin-top:8px; margin-bottom:6px; color:var(--muted); font-size:14px; }
+.form input[type="text"], .form input[type="number"], .form input[type="password"] {
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #e2e8f0;
+  background:#fff;
+}
+
+.actions { margin-top:16px; display:flex; gap:12px; align-items:center; }
+.result p { margin:6px 0; }
+.big { font-size:18px; color:var(--accent); font-weight:700; }
+
+.flash { margin: 8px 0; }
+.flash-error { background: #ffe9e9; color: #7a1f1f; padding:8px; border-radius:8px; margin-bottom:6px; }
+
+.footer { text-align:center; color:var(--muted); margin-top:8px; font-size:13px; }
+
+/*CENTRAR LABELS DE FORMULARIO */
+
+.form {
+  /* Establece el formulario como un contenedor de cuadrícula */
+  display: grid; 
+  /* Define un ancho máximo para centrar el formulario en la página (opcional) */
+  max-width: 400px; 
+  /* Centra el formulario completo en el cuerpo de la página (si está solo) */
+  margin: 0 auto; 
+  /* Añade un poco de espacio interno para mejor visualización */
+  padding: 20px;
+}
+
+.form label {
+  /* Alinea el texto de todos los labels a la derecha dentro de su espacio */
+  text-align: center; 
+  /* Añade un espacio a la derecha para separarlo del campo de entrada */
+  padding-right: 15px; 
+  /* Asegura que el label ocupe todo el espacio disponible */
+  width: 100%; 
+}
+
+/* Opcional: Estilos para alinear el par label/input en dos columnas */
+/* Esto asegura que los labels y los inputs queden uno al lado del otro */
+.form > * {
+  /* Agrupa los elementos en una fila para manejar la alineación */
+  display: flex;
+  align-items: center; /* Centra verticalmente los elementos */
+  margin-bottom: 10px; /* Espacio entre cada par */
+}
+
+/* Manejo especial para el div actions */
+.form .actions {
+  /* Ocupa el ancho completo de la cuadrícula si es necesario */
+  grid-column: 1 / -1; 
+  /* Centra horizontalmente los botones dentro del contenedor actions */
+  justify-content: center; 
+  margin-top: 20px;
+}

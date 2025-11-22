@@ -1,0 +1,86 @@
+================================================================================
+  GUIA RAPIDA: CONFIGURAR PROYECTO FLASK EN PYCHARM
+================================================================================
+
+PASO 1: ABRIR EL PROYECTO
+-------------------------
+1. Abre PyCharm
+2. File → Open
+3. Selecciona la carpeta: examen
+4. Click en OK
+
+
+PASO 2: CONFIGURAR PYTHON
+--------------------------
+1. File → Settings (o Ctrl+Alt+S)
+2. Project: examen → Python Interpreter
+3. Si no hay intérprete, click en el menú y selecciona "Add Interpreter"
+4. Elige tu Python (3.8 o superior)
+5. Click OK
+
+
+PASO 3: INSTALAR FLASK
+----------------------
+En la terminal de PyCharm (abajo), ejecuta:
+    pip install -r requirements.txt
+
+O desde Settings:
+    Project → Python Interpreter → Click en "+" → Busca "Flask" → Install
+
+
+PASO 4: EJECUTAR LA APLICACION
+------------------------------
+OPCION A (Mas facil):
+1. Abre el archivo main.py
+2. Click derecho en el archivo
+3. Selecciona "Run 'main'"
+4. Listo! El servidor iniciará
+
+OPCION B (Configuracion manual):
+1. Run → Edit Configurations...
+2. Click en "+" → Python
+3. Name: "Flask App"
+4. Script path: Selecciona main.py
+5. Working directory: Debe ser la carpeta "examen"
+6. Click OK
+7. Click en el botón Run (▶️) o Shift+F10
+
+
+PASO 5: VERIFICAR
+-----------------
+1. Deberías ver en la consola: "Running on http://127.0.0.1:5000"
+2. Abre tu navegador en: http://127.0.0.1:5000
+3. Deberías ver la página con los botones "Ejercicio 1" y "Ejercicio 2"
+
+
+SOLUCION DE PROBLEMAS
+---------------------
+❌ Error: "No module named 'flask'"
+   → Ejecuta: pip install Flask
+
+❌ Error: Templates no encontrados
+   → Verifica que la carpeta "templates" esté en la misma carpeta que main.py
+
+❌ Puerto 5000 ocupado
+   → Cambia en main.py: app.run(debug=True, port=5001)
+
+
+ESTRUCTURA CORRECTA DEL PROYECTO
+---------------------------------
+examen/
+  ├── main.py
+  ├── requirements.txt
+  ├── templates/
+  │   ├── index.html
+  │   ├── ejercicio1.html
+  │   ├── ejercicio2.html
+  │   ├── resultado1.html
+  │   └── resultado2.html
+  └── static/
+      └── styles.css
+
+
+================================================================================
+  ¡LISTO! Tu proyecto debería funcionar correctamente en PyCharm
+================================================================================
+
